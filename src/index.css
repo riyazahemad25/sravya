@@ -1,0 +1,15 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{scroll-behavior:smooth;background:#120B25}
+body{margin:0;color:#F5F0FF;background:#120B25;overflow-x:hidden;font-family:Inter,sans-serif}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;z-index:80;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button:focus-visible,a:focus-visible{outline:2px solid #E8C7E8;outline-offset:3px}
+@keyframes flick{0%,100%{transform:scaleY(1) rotate(-2deg)}50%{transform:scaleY(1.15) rotate(2deg)}}
+.flame{animation:flick .6s infinite;filter:drop-shadow(0 0 6px #E8C7E8)}
+@keyframes eq{0%,100%{height:20%}50%{height:100%}}
+.eq i{display:inline-block;width:3px;background:#B9A0E8;animation:eq .9s infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}.eq i:nth-child(4){animation-delay:.1s}
+.paused .eq i,.eq.off i{animation-play-state:paused}
+.glass{background:rgba(245,240,255,.06);backdrop-filter:blur(14px);border:1px solid rgba(185,160,232,.25)}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:999px;border:1px solid #B9A0E8;color:#F5F0FF;background:rgba(185,160,232,.12);transition:.3s;cursor:pointer;font-size:.95rem}
+.btn:hover{background:#B9A0E8;color:#120B25;box-shadow:0 0 30px rgba(185,160,232,.5)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
